@@ -1,0 +1,61 @@
+from playwright.sync_api import sync_playwright
+import http.server,threading,os
+os.chdir('hra')
+srv=http.server.ThreadingHTTPServer(('127.0.0.1',8765),http.server.SimpleHTTPRequestHandler)
+threading.Thread(target=srv.serve_forever,daemon=True).start()
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+ c=b.new_context()
+ t=c.new_page()
+ t.on('pageerror',lambda e: print('ERROR',e))
+ t.set_default_timeout(4000)
+ for n in (192,512):
+  t.set_viewport_size(dict(width=n,height=n))
+  t.set_content(f'<body style="margin:0;background:#c9efff"><img width="{n}" src="http://127.0.0.1:8765/pony.svg">')
+  t.screenshot(path=f'{n}.png')
+ t.goto('http://127.0.0.1:8765/')
+ E=t.evaluate
+ E('navigator.serviceWorker.ready.then(()=>true)')
+ print(E('speechSynthesis.getVoices().map(v=>v.lang)'))
+ E("""()=>{window.calls=[];speechSynthesis.getVoices=()=>[{lang:"cs"}];speechSynthesis.cancel=()=>calls.push("cancel");speechSynthesis.speak=u=>calls.push(u.text);window.SpeechSynthesisUtterance=class{constructor(text){this.text=text}}}""")
+ for w,h in [(393,852),(852,393),(320,568),(568,320),(768,1024),(1280,800)]:
+  t.set_viewport_size(dict(width=w,height=h))
+  E('home()')
+  t.wait_for_function("Array.from(document.images).every(i=>i.naturalWidth>0)")
+  if w in (393,852,320):t.screenshot(path=f'/tmp/{w}.png')
+  for m in [0,1]:
+   for n in [2,3,4]:
+    E(f's.level={n};start({m})')
+    if E('Array.from(document.querySelectorAll("button:not([hidden]),img,strong")).some(b=>{let r=b.getBoundingClientRect();return r.bottom>innerHeight+1||r.right>innerWidth+1||r.height<2})'): print('bad',w,m,n)
+    if n==4 and w in (393,852,320,568):t.screenshot(path=f'/tmp/{w}-{m}.png')
+ E('localStorage.setItem("pismenka-v2","old");s.on=["A","K"];start(0)')
+ E('''()=>{for(let j=0;j<100;j++){let r=makeRound();if(r.items.length!==2||r.items.some(i=>!s.on.includes(i.l))||r.items.filter(i=>i.l===r.target.l).length!==1)throw Error()}}''')
+ hit='''(ok)=>{let b=document.querySelectorAll('.answer')[round.items.findIndex(i=>(i===round.target)===ok)];b.click();b.click()}'''
+ E(hit,False);E(hit,True)
+ assert E('s.count===1&&stat(round.target.l).help===1')
+ t.click('.next');E(hit,True)
+ assert E('s.count===2&&stat(round.target.l).ok===1')
+ E('settings()');t.wait_for_timeout(5000);assert E('!round&&calls.at(-1)==="cancel"')
+ t.reload();assert E('s.count===2&&localStorage.getItem("pismenka-v2")==="old"')
+ E('start(1)')
+ for j in range(5):E(hit,True);t.click('.next')
+ assert E('main.className==="end"')
+ c.set_offline(True);t.reload();E('start(0)');assert E('s.count===7&&round.items.length===2')
+ print('offline OK')
+ c.set_offline(False)
+ sw=open('sw.js').read()
+ try:
+  open('sw.js','w').write(sw.replace('2.0.0','test'))
+  E('home();navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)')
+  t.wait_for_function('!!update')
+  with t.expect_navigation():E('upgrade()')
+  assert E('s.count===7')
+  print('update OK')
+ finally:open('sw.js','w').write(sw)
+ E('settings()')
+ for ok in (False,True):
+  t.once('dialog',lambda d:d.accept() if ok else d.dismiss())
+  t.get_by_text('Smazat pokrok').click()
+  assert E('s.count')==(0 if ok else 7)
+ E('localStorage.setItem(key,"{")');t.reload();assert E('s.on.length===10')
+ print('reset OK')

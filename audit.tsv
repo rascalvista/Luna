@@ -1,0 +1,241 @@
+0	A	auto	hra
+1	B	banán	hra
+2	C	citron	hra
+3	Č	čáp	hra
+4	D	dům	hra
+5	D	datel	mimo hru
+6	Ď	ďábel	mimo hru
+7	E	ementál	mimo hru
+8	E	eskymák	mimo hru
+9	F	fén	hra
+10	F	fialka	mimo hru
+11	G	globus	mimo hru
+12	H	hřib	mimo hru
+13	Ch	chobotnice	hra
+14	I	indián	mimo hru
+15	I	iglú	hra
+16	J	jablko	hra
+17	K	klaun	mimo hru
+18	L	lev	hra
+19	M	motýl	hra
+20	N	nůžky	hra
+21	O	ovce	hra
+22	P	pes	hra
+23	Q	quokka	mimo hru
+24	R	ryba	hra
+25	Ř	ředkvička	mimo hru
+26	S	slunce	hra
+27	Š	šnek	hra
+28	T	tramvaj	mimo hru
+29	Ť	ťuhýk	mimo hru
+30	U	ucho	hra
+31	V	velbloud	hra
+32	W	wafle	mimo hru
+33	W	wombat	mimo hru
+34	X	xylofon	mimo hru
+35	Y	yo-yo	mimo hru
+36	Z	zajíc	mimo hru
+37	Ž	želva	hra
+38	A	autobus	hra
+39	A	anděl	mimo hru
+40	A	avokádo	mimo hru
+41	A	ambulance	mimo hru
+42	B	balón	mimo hru
+43	B	beruška	hra
+44	B	brokolice	mimo hru
+45	B	bota	mimo hru
+46	B	baterie	mimo hru
+47	C	cirkus	mimo hru
+48	C	cibule	hra
+49	C	cyklista	mimo hru
+50	C	cesta	mimo hru
+51	C	cvrček	mimo hru
+52	C	cédéčko	mimo hru
+53	Č	čepice	hra
+54	Č	čokoláda	hra
+55	Č	čaj	mimo hru
+56	Č	čtyřlístek	mimo hru
+57	D	dort	hra
+58	D	dinosaurus	hra
+59	D	dýně	mimo hru
+60	D	delfín	mimo hru
+61	D	drak	mimo hru
+62	D	dveře	hra
+63	D	dalekohled	mimo hru
+64	D	dárek	hra
+65	D	duha	hra
+66	E	elf	mimo hru
+67	E	euro	mimo hru
+68	E	elektřina	mimo hru
+69	E	expres	mimo hru
+70	F	fotoaparát	mimo hru
+71	F	film	mimo hru
+72	F	fontána	mimo hru
+73	F	formule	mimo hru
+74	G	gorila	mimo hru
+75	G	gitara	mimo hru
+76	G	golf	mimo hru
+77	G	gól	mimo hru
+78	G	guláš	mimo hru
+79	H	hruška	hra
+80	H	houba	mimo hru
+81	H	hrad	mimo hru
+82	H	hrozny	mimo hru
+83	H	housle	hra
+84	H	had	hra
+85	H	hodiny	hra
+86	H	hvězda	hra
+87	H	housenka	mimo hru
+88	H	hrnek	mimo hru
+89	H	hasič	mimo hru
+90	H	hudba	mimo hru
+91	Ch	chleba	mimo hru
+92	Ch	chlapec	mimo hru
+93	Ch	chodec	mimo hru
+94	Ch	chodidlo	mimo hru
+95	Ch	chameleon	mimo hru
+96	I	ibišek	mimo hru
+97	I	internet	mimo hru
+98	I	igelitka	mimo hru
+99	I	inkoust	mimo hru
+100	J	jahoda	hra
+101	J	jelen	mimo hru
+102	J	ježek	hra
+103	J	jaguár	mimo hru
+104	J	jedle	mimo hru
+105	K	kočka	hra
+106	K	kolo	hra
+107	K	koruna	hra
+108	K	kytka	mimo hru
+109	K	klíč	hra
+110	K	králík	mimo hru
+111	K	kráva	hra
+112	K	kometa	mimo hru
+113	K	kuře	mimo hru
+114	K	kachna	mimo hru
+115	K	kniha	hra
+116	K	kukuřice	mimo hru
+117	K	kaktus	mimo hru
+118	K	kuřecí stehno	mimo hru
+119	L	liška	mimo hru
+120	L	list	mimo hru
+121	L	lžíce	mimo hru
+122	L	lodička	mimo hru
+123	L	letadlo	hra
+124	L	lízátko	hra
+125	L	lyže	mimo hru
+126	L	lupa	mimo hru
+127	M	medvěd	hra
+128	M	myš	hra
+129	M	mrkev	hra
+130	M	měsíc	mimo hru
+131	M	mrak	mimo hru
+132	M	mléko	mimo hru
+133	M	meloun	hra
+134	M	mikrofon	mimo hru
+135	M	mravenec	mimo hru
+136	M	motorka	mimo hru
+137	M	magnet	mimo hru
+138	N	nos	hra
+139	N	noha	mimo hru
+140	N	nosorožec	mimo hru
+141	N	nůž	mimo hru
+142	N	noviny	mimo hru
+143	N	nákup	mimo hru
+144	O	oko	hra
+145	O	oheň	mimo hru
+146	O	okurka	hra
+147	O	orel	mimo hru
+148	O	ořech	mimo hru
+149	O	opice	hra
+150	O	obálka	mimo hru
+151	O	obraz	mimo hru
+152	P	pavouk	hra
+153	P	pizza	mimo hru
+154	P	panda	mimo hru
+155	P	prase	hra
+156	P	papoušek	mimo hru
+157	P	pomeranč	mimo hru
+158	P	ponožky	mimo hru
+159	P	pták	mimo hru
+160	P	paraple	mimo hru
+161	P	pero	mimo hru
+162	P	palma	mimo hru
+163	P	popcorn	mimo hru
+164	R	ruka	hra
+165	R	raketa	hra
+166	R	růže	mimo hru
+167	R	rádio	mimo hru
+168	R	robot	hra
+169	R	rukavice	mimo hru
+170	R	rak	mimo hru
+171	Ř	řetěz	mimo hru
+172	Ř	řeka	mimo hru
+173	Ř	řeřicha	mimo hru
+174	Ř	řepka	mimo hru
+175	S	slon	hra
+176	S	sova	hra
+177	S	sněhulák	hra
+178	S	strom	hra
+179	S	srdce	hra
+180	S	svíčka	mimo hru
+181	S	stan	hra
+182	S	sůl	mimo hru
+183	S	sluchátka	hra
+184	S	semafor	mimo hru
+185	S	sáňky	mimo hru
+186	S	sendvič	mimo hru
+187	Š	šaty	hra
+188	Š	šašek	mimo hru
+189	Š	špagety	mimo hru
+190	Š	štětec	mimo hru
+191	Š	šála	hra
+192	Š	šachy	mimo hru
+193	T	tygr	hra
+194	T	tulipán	mimo hru
+195	T	traktor	hra
+196	T	taška	mimo hru
+197	T	telefon	mimo hru
+198	T	televize	hra
+199	T	trumpeta	mimo hru
+200	T	tričko	mimo hru
+201	T	taxi	mimo hru
+202	T	tužka	hra
+203	T	teploměr	mimo hru
+204	U	učitel	mimo hru
+205	U	ufon	mimo hru
+206	U	umělec	mimo hru
+207	U	upír	mimo hru
+208	U	unavený	mimo hru
+209	U	univerzita	mimo hru
+210	V	vlak	mimo hru
+211	V	vlk	mimo hru
+212	V	včela	mimo hru
+213	V	vejce	hra
+214	V	vana	hra
+215	V	vlajka	mimo hru
+216	V	veverka	hra
+217	V	vrtulník	mimo hru
+218	V	vidlička	hra
+219	V	váha	mimo hru
+220	V	vítr	mimo hru
+221	V	vlna	mimo hru
+222	V	věž	mimo hru
+223	V	víla	mimo hru
+224	Z	zebra	hra
+225	Z	zmrzlina	hra
+226	Z	zvon	mimo hru
+227	Z	zub	hra
+228	Z	zámek	mimo hru
+229	Z	zelí	mimo hru
+230	Z	zahrada	mimo hru
+231	Z	zavazadlo	mimo hru
+232	Z	zeď	mimo hru
+233	Ž	žába	hra
+234	Ž	žirafa	hra
+235	Ž	žárovka	hra
+236	Ž	žralok	mimo hru
+237	W	wc	mimo hru
+238	W	wifi	mimo hru
+239	W	windsurfing	mimo hru
+240	Ť	ťapky	mimo hru
