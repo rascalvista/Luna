@@ -213,7 +213,7 @@ function home(){
  <nav><button onclick="start(0)"><b><img alt="" src="${words.A.auto}"></b>Najdi obrázek</button>
  <button onclick="start(1)"><b>Ab</b>Najdi písmenko</button>
  <button onclick="more()"><b>🎲</b>Další hry</button><button onclick="book()"><b style="color:#994881">${icon('book').replace('<svg','<svg style="width:1.35em;fill:#fff6ce"')}</b>Moje knížka</button></nav>
- <footer>Písmenka 2.4.0 · ©Cambor 2026 AI · Twemoji CC BY 4.0${saveError?' · Ukládání selhalo':''}${update?'<button onclick="upgrade()">Aktualizovat</button>':''}</footer>`)
+ <footer>Písmenka 2.4.1 · ©Cambor 2026 AI · Twemoji CC BY 4.0${saveError?' · Ukládání selhalo':''}${update?'<button onclick="upgrade()">Aktualizovat</button>':''}</footer>`)
 }
 function gate(){
  const a=5+Math.floor(Math.random()*5)
@@ -365,15 +365,38 @@ function memory(){
  const cards=[...items,...shuffle([...items])]
  screen('memory',`<header>${back}<span id="pairs">0 / ${n}</span>${score()}${gear}</header>
  <button class="guide">${pony}<span aria-live="polite">Najdi dvojici ${icon('sound')}</span></button>
- <div class="deck" style="--pairs:${n}">${cards.map((v,j)=>`<button class="card" data-type="${j<n?'picture':'letter'}" aria-label="${j<n?'Obrázek':'Písmeno'} ${j%n+1}">${j<n?'✿':'Aa'}</button>`).join('')}</div>
- <div class="buttons"><button hidden class="primary next">Hotovo ➜</button></div>`,{id:turn,items,cards})
+ <div class="deck" style="--pairs:${n}">${cards.map((v,j)=>`<button class="card" data-type="${j<n?'picture':'letter'}" aria-label="${j<n?'Obrázek':'Písmeno'} ${j%n+1}">?</button>`).join('')}</div>
+ <div class="buttons"><button class="hint" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12Q12 -4 23 12Q12 28 1 12Z"/><circle cx="12" cy="12" r="4"/></svg> Ukázat</button><button hidden class="primary next">Hotovo ➜</button></div>`,{id:turn,items,cards})
  const guide=main.querySelector('.guide'),label=guide.querySelector('span'),next=main.querySelector('.next')
  const buttons=[...main.querySelectorAll('.card')]
- let first=-1,busy=false
- function promptPair(){speak('Spoj obrázek s prvním písmenem.','memory')}
+ const hint=main.querySelector('.hint')
+ let first=-1,busy=false,visible=false
+ hint.onclick=()=>{
+  if(turn!==id||busy||step===n)return
+  visible=!visible
+  hint.setAttribute('aria-pressed',String(visible))
+  hint.lastChild.textContent=visible?' Zakrýt':' Ukázat'
+  buttons.forEach((b,j)=>{if(!b.disabled&&j!==first)close(j)})
+  if(first<0){guide.className='guide';label.textContent='Najdi dvojici'}
+  if(visible)promptPair()
+  else if(first>=0)buttons[first].click()
+  else promptPair()
+ }
+ function promptPair(){
+  if(visible)speak('Spoj obrázek s prvním písmenkem.','peek')
+  else speak('Otoč jednu růžovou a jednu modrou kartičku. Hledej obrázek a jeho první písmenko.','turnPair')
+ }
+ function describe(j){
+  const {w,l}=cards[j],picture=j<n
+  const keys=[picture?w:l]
+  if(!visible)keys.push(picture?'pickBlue':'pickPink')
+  speak((picture?w:NAME[l])+'. '+(picture?'Najdi písmenko.':'Najdi obrázek.'),...keys)
+ }
  guide.onclick=()=>{if(!busy&&step<n){if(first<0)promptPair();else buttons[first].click()}}
  function close(j){
-  buttons[j].innerHTML=j<n?'✿':'Aa'
+  buttons[j].classList.remove('selected')
+  if(visible){open(j);return}
+  buttons[j].textContent='?'
   buttons[j].className='card'
   buttons[j].setAttribute('aria-label',(j<n?'Obrázek ':'Písmeno ')+(j%n+1))
  }
@@ -385,27 +408,28 @@ function memory(){
  next.onclick=complete
  buttons.forEach((b,j)=>b.onclick=()=>{
   if(turn!==id||busy||b.disabled)return
-  if(first===j){const {l,w}=cards[j];speak(j<n?w:NAME[l],j<n?w:l);return}
+  if(first===j){describe(j);return}
   const i=cards[j]
   if(first<0||(first<n)===(j<n)){
    if(first>=0)close(first)
-   first=j;open(j);guide.className='guide'
+   first=j;open(j);b.classList.add('selected');guide.className='guide'
    label.textContent=j<n?'Najdi písmenko':'Najdi obrázek'
-   speak(j<n?i.w:NAME[i.l],j<n?i.w:i.l)
+   describe(j)
    return
   }
   open(j)
   const a=first;first=-1
   if(cards[a]!==i){
-   busy=true;s.misses++;save()
+   busy=true;hint.disabled=true;b.classList.add('selected');s.misses++;save()
    guide.className='guide try';label.textContent='Zkus to znovu'
    speak('Zkus jinou dvojici.','retry')
    timer=setTimeout(()=>{
     if(turn!==id)return
-    close(a);close(j);busy=false;guide.className='guide';label.textContent='Najdi dvojici'
+    close(a);close(j);busy=false;hint.disabled=false;guide.className='guide';label.textContent='Najdi dvojici'
    },1650)
    return
   }
+  buttons[a].classList.remove('selected')
   buttons[a].disabled=b.disabled=true
   s.pairs++;s.count++;step++;save()
   main.querySelector('#pairs').textContent=step+' / '+n
@@ -413,7 +437,7 @@ function memory(){
   guide.className='guide happy';label.textContent='Dvojice! ★'
   chime();speak(i.w+'. Písmeno '+NAME[i.l]+'.','pair','say'+i.w)
   if(step===n){
-   next.hidden=false
+   hint.hidden=true;next.hidden=false
    if(s.auto)timer=setTimeout(complete,4600)
   }
  })

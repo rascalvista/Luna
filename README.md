@@ -3,7 +3,7 @@ Edukativní hra pro nejmenší
 
 [Spustit hru](https://rascalvista.github.io/Luna/hra/)
 
-## Písmenka s Lunou 2.4.0
+## Písmenka s Lunou 2.4.1
 
 Šest her pro předškoláky s českým hlasem, duhovou knížkou a ozdobami pro Lunu. Kostka v menu otevře poslech, velká a malá písmena, doplňování a pexeso. Až osm hráčů má vlastní pokrok uložený v prohlížeči.
 

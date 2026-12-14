@@ -1,4 +1,4 @@
-# Písmenka s Lunou 2.4.0
+# Písmenka s Lunou 2.4.1
 
 Pro rychlou hru otevřete samostatné HTML v prohlížeči. Pro instalaci na plochu použijte webovou verzi. V rozbaleném projektu spusťte `python3 -m http.server 8000 --directory hra` a otevřete http://localhost:8000. Na Netlify zvolte nový web a ruční nasazení, přetáhněte pouze složku hra s index.html. Žádné sestavení ani serverová aplikace. Nepřepisujte původní web. Po prvním úplném načtení přes HTTPS a instalaci service workeru lze hrát offline. V Safari použijte Sdílet → Přidat na plochu. V Chromu použijte instalaci z nabídky.
 
@@ -24,7 +24,7 @@ Chromium přes místní HTTP, Python Playwright (test.py spouštějte v pracovn�
 
 Výchozí český hlas Kasandra funguje offline. V rodičovském nastavení lze přehrát ukázku a zvolit systémový hlas. Klepnutí na Lunu v menu spustí pozdrav. Výrazy reagují na mluvení, chybu, úspěch a dokončení. Pohyb úst trvá po dobu řeči, jednotlivé hlásky neodezírá.
 
-313 zvukových klipů v hra/voice.js vzniklo syntézou vlastních českých vět pomocí Piper a modelu [Kasandra od Ondřeje Šimka](https://huggingface.co/ondrazarici/Cassandra-Kasandra-piper-cz), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Karta použitého modelu](https://huggingface.co/rhasspy/piper-voices/blob/main/cs/cs_CZ/kasandra/medium/MODEL_CARD). Výstup převeden do MP3. Chromium dekódovalo všechny klipy a test ověřil přítomnost zvukového signálu a spuštění přehrávání offline. Výslovnost nebyla poslechově zkontrolována.
+317 zvukových klipů v hra/voice.js vzniklo syntézou vlastních českých vět pomocí Piper a modelu [Kasandra od Ondřeje Šimka](https://huggingface.co/ondrazarici/Cassandra-Kasandra-piper-cz), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Karta použitého modelu](https://huggingface.co/rhasspy/piper-voices/blob/main/cs/cs_CZ/kasandra/medium/MODEL_CARD). Výstup převeden do MP3. Chromium dekódovalo všechny klipy a test ověřil přítomnost zvukového signálu a spuštění přehrávání offline. Výslovnost nebyla poslechově zkontrolována.
 
 ## Změny 2.1.1
 
@@ -45,3 +45,7 @@ Po nesprávné volbě Luna dvakrát zavrtí hlavou. Knížka a kopýtka zůstáv
 ### Ověření nové verze
 
 Chromium přes HTTP. Šest her se dvěma až čtyřmi možnostmi, včetně Ch, opakování po chybě, pexeso s neshodou a dokončením, přepnutí z tichého režimu do poslechu, uložení ozdob, převod staršího pokroku, přidání, přepínání a potvrzené smazání hráče včetně kontroly dalšího profilu po obnovení. Kontrola hranic ovládacích prvků a obrázků při hře na výšku i na šířku, dekódování zvuků, přechod do offline režimu a výměna cache. Skutečná zařízení ani poslechová kontrola českého hlasu nebyly součástí ověření.
+
+## Verze 2.4.1
+
+V pexesu mají zakryté karty otazník. Růžové skrývají obrázky, modré písmena. Tlačítko s okem **Ukázat** odkryje všechny karty a dovolí hrát s odkrytými dvojicemi. **Zakrýt** vrátí původní režim. Fialový okraj označuje výběr, zelený spojenou dvojici. Nápověda nemění skóre.

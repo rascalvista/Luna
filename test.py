@@ -86,7 +86,7 @@ with sync_playwright() as p:
  c.set_offline(False)
  sw=open('sw.js').read()
  try:
-  open('sw.js','w').write(sw.replace('2.4.0','test'))
+  open('sw.js','w').write(sw.replace('2.4.1','test'))
   E('home();navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)')
   t.wait_for_function('!!update')
   with t.expect_navigation():E('upgrade()')
@@ -173,3 +173,32 @@ with sync_playwright() as p:
  single.click('nav button:nth-child(4)')
  assert single.locator('.card').count()>=4
  print('single HTML OK')
+ t.set_viewport_size(dict(width=393,height=852))
+ E('s.on=["J","B","K"];s.level=3;s.auto=false;s.sound=false;s.labels=false')
+ for _ in range(60):
+  E('start(5)')
+  if E('round.items.some(i=>i.w==="jablko")'):break
+ assert E('round.items.some(i=>i.w==="jablko")')
+ assert t.locator('.card').all_text_contents()==['?']*6
+ E('main.querySelectorAll(".card")[round.cards.findIndex(i=>i.w==="jablko")].click()')
+ assert t.locator('[data-type=letter]').all_text_contents()==['?']*3
+ t.screenshot(path='/tmp/jablko.png')
+ before=E('s.count')
+ t.click('.hint')
+ assert E('main.querySelectorAll(".open").length===6&&s.count==='+str(before))
+ t.screenshot(path='/tmp/hint.png')
+ t.click('.hint')
+ assert t.locator('.card.open').count()==1
+ t.click('.hint')
+ t.get_by_text("J j",exact=True).click()
+ assert E('step===1&&s.count==='+str(before+1))
+ t.click('.hint')
+ assert t.locator('.card.open:disabled').count()==2
+ assert t.locator('.card:not(.open)').all_text_contents()==['?']*4
+ for n in range(2,5):
+  assert E('''n=>{s.on=[...letters];s.level=n
+   for(let j=0;j<100;j++){
+    start(5)
+    if(round.cards.slice(0,n).some(i=>!i.w.startsWith(i.l.toLowerCase())||round.cards.slice(n).filter(k=>k.l===i.l).length!==1))return false
+   }return true}''',n)
+ print('Apple, hints and 300 decks OK')

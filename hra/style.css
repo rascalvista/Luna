@@ -211,3 +211,8 @@ th:first-child,td:first-child{text-align:left}
  .card strong{font-size:min(10vw,8dvh)}
 }
 @media(max-width:365px){.end .tools{font-size:15px}}
+.card.open[data-type=picture]{background:#fff5ee;border-color:#ffab94}
+.card.open[data-type=letter]{background:#f1f6ff;border-color:#9bbaff}
+.deck .card.open.selected{border-color:#8e51db;box-shadow:inset 0 0 0 3px #8e51db,0 5px #b69be9}
+.deck .card.open:disabled{background:#d4fbe6;border-color:#65ceaa}
+.memory .hint{font-size:16px;white-space:nowrap}
