@@ -1,7 +1,9 @@
 # Luna
 Edukativní hra pro nejmenší
 
-## Písmenka s Lunou 2.0.0
+[Spustit hru](https://rascalvista.github.io/Luna/hra/)
+
+## Písmenka s Lunou 2.1.0
 
 Česká hra pro předškoláky s hledáním obrázků a písmenek. Pokrok se ukládá v prohlížeči.
 

@@ -1,4 +1,4 @@
-# Písmenka s Lunou 2.0.0
+# Písmenka s Lunou 2.1.0
 
 Pro rychlou hru otevřete samostatné HTML v prohlížeči. Pro instalaci na plochu použijte webovou verzi. V rozbaleném projektu spusťte `python3 -m http.server 8000 --directory hra` a otevřete http://localhost:8000. Na Netlify zvolte nový web a ruční nasazení, přetáhněte pouze složku hra s index.html. Žádné sestavení ani serverová aplikace. Nepřepisujte původní web. Po prvním úplném načtení přes HTTPS a instalaci service workeru lze hrát offline. V Safari použijte Sdílet → Přidat na plochu. V Chromu použijte instalaci z nabídky.
 
@@ -12,10 +12,16 @@ Pět kol v sadě. Každé dokončené kolo dá hvězdičku, i s pomocí. Zelená
 
 ## Obsah a omezení
 
-Vlastní SVG Luna, původní ilustrace a Andika. Z 241 vizuálně zkontrolovaných položek bylo vybráno 81 pro 24 skupin. audit.tsv obsahuje rozhodnutí u každé položky. Vynechány mimo jiné ambulance, ementál, expres, gitara, elektřina, paraple, nákup, zeď, rak, unavený a řepka kvůli možnému jinému pojmenování či nesouladu. Ne všechny vynechané obrázky jsou chybné. Pojmenování dětmi zatím nebylo testováno. Procvičuje se psaný začátek slova včetně Ch, Č, Š a Ž. Délka samohlásek se samostatně nezkouší. Nejde o celou abecedu. Systémová syntéza používá názvy písmen, bez nahrávek izolovaných hlásek. Bez českého hlasu zůstává vizuální vedení a zvuk úspěchu. Hlas může vyžadovat síť.
+Vlastní SVG Luna, původní ilustrace a Andika. Z 241 vizuálně zkontrolovaných položek bylo vybráno 81 pro 24 skupin. audit.tsv obsahuje rozhodnutí u každé položky. Vynechány mimo jiné ambulance, ementál, expres, gitara, elektřina, paraple, nákup, zeď, rak, unavený a řepka kvůli možnému jinému pojmenování či nesouladu. Ne všechny vynechané obrázky jsou chybné. Pojmenování dětmi zatím nebylo testováno. Procvičuje se psaný začátek slova včetně Ch, Č, Š a Ž. Délka samohlásek se samostatně nezkouší. Nejde o celou abecedu. Systémová syntéza používá názvy písmen, bez nahrávek izolovaných hlásek. Při volbě systémového hlasu může být vyžadováno připojení.
 
 ©Cambor 2026 AI podle zdroje. Twemoji © Twitter a přispěvatelé, https://github.com/twitter/twemoji, https://creativecommons.org/licenses/by/4.0/ (výběr beze změny ilustrací). Andika od SIL, viz hra/OFL.txt. Před veřejným vydáním ověřte oprávnění k původním vloženým ilustracím, zejména WebP bez dokladů původu. Atribuce vychází z předaného souboru.
 
 ## Ověření
 
 Chromium přes místní HTTP, Python Playwright (test.py spouštějte v pracovní kopii, vytváří ikony a dočasně změní verzi sw.js). Kontrola rozměrů obou režimů pro 2–4 volby při 393×852, 852×393, 320×568, 568×320, 768×1024 a 1280×800. Vizuální kontrola vybraných mobilních snímků. Sto výběrů při omezení na A a K, správná a chybná volba, dvojklik, Další, změna obrazovky a zrušení časovače, simulované volání řeči, skóre s pomocí a bez ní, dokončení sady, obnovení stránky, oddělený původní klíč, neplatný JSON, obě odpovědi při resetu, offline obnovení a výměna cache bez ztráty skóre. Skutečný zvuk, Safari, fyzický iPhone, instalace na plochu a zámek obrazovky nebyly ověřeny.
+
+## Změny 2.1.0
+
+Výchozí český hlas Kasandra funguje offline. V rodičovském nastavení lze přehrát ukázku a zvolit systémový hlas. Klepnutí na Lunu v menu spustí pozdrav. Výrazy reagují na mluvení, chybu, úspěch a dokončení. Pohyb úst trvá po dobu řeči, jednotlivé hlásky neodezírá.
+
+300 zvukových klipů v hra/voice.js vzniklo syntézou vlastních českých vět pomocí Piper a modelu [Kasandra od Ondřeje Šimka](https://huggingface.co/ondrazarici/Cassandra-Kasandra-piper-cz), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Karta použitého modelu](https://huggingface.co/rhasspy/piper-voices/blob/main/cs/cs_CZ/kasandra/medium/MODEL_CARD). Výstup převeden do MP3. Chromium dekódovalo všechny klipy a test ověřil přítomnost zvukového signálu a spuštění přehrávání offline. Výslovnost nebyla poslechově zkontrolována.

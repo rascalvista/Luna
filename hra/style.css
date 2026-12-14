@@ -23,7 +23,7 @@ h1 span{display:inline-block;transform:rotate(-5deg)}h1 span:nth-child(even){tra
 .luna{position:relative;background:none;box-shadow:none;padding:0;display:block;margin:auto;height:min(27dvh,57vw,270px);aspect-ratio:1.55}
 .luna:before{content:"";position:absolute;inset:10% 1% 0;background:radial-gradient(ellipse at 50% 100%,transparent 46%,#92dfdb 46% 52%,#ffe279 52% 58%,#ff9bba 58% 64%,transparent 64%)}
 .luna:after{content:'✦';position:absolute;left:6%;top:16%;font-size:4vh;color:#ffbc28;text-shadow:1em 2.8em white,6.6em -.3em white,6em 3em #ffbc28}
-.luna img{position:relative;height:100%;filter:drop-shadow(0 6px 0 #7551b821)}
+.luna .pony{position:relative;height:100%;filter:drop-shadow(0 6px 0 #7551b821)}
 nav{width:min(100%,460px);margin:0 auto auto;display:grid;gap:clamp(12px,2.1dvh,22px)}
 nav button{display:flex;align-items:center;gap:5%;height:min(11dvh,100px);padding:0 5%;font-size:clamp(17px,5vw,24px);border:3px solid #ffffff99;border-radius:26px;background:#ffe69c;--edge:#edb353}
 nav button:nth-child(2){background:#a5f1df;--edge:#59cbb9}
@@ -35,7 +35,7 @@ footer{font-size:13px;font-weight:400;margin:12px 0 0}
 .play{gap:12px}
 .guide,.buttons{justify-content:center}
 .guide{background:none;box-shadow:none;padding:0;height:12%;font-size:clamp(16px,2.6vh,24px)}
-.guide img{height:100%;max-width:26%;object-fit:contain}
+.guide .pony{height:100%;max-width:26%;object-fit:contain}
 .guide span{background:white;border-radius:20px 20px 20px 5px;padding:8px 14px}
 .target,.answer{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:0;padding:8px;line-height:1.45}
 .target{height:24%;width:55%;margin:auto;background:#fff9de;--edge:#f4cd76}
@@ -50,8 +50,8 @@ strong{font-size:min(16vw,11dvh,100px);color:#6541bc}
 .answer.yes{background:#caffdf;opacity:1;border-color:#45cb95}
 .buttons{height:54px}
 .primary{background:#7050cd;color:white;--edge:#49369d}
-.happy img,.party{animation:hop .5s ease 2}
-.try img{rotate:-13deg}
+.happy .pony,.end .pony{animation:hop .5s ease 2}
+.try .pony{rotate:-13deg}
 @keyframes hop{50%{transform:translateY(-10%) rotate(9deg)}}
 .panel{max-width:650px;background:#ffffffdb;margin:22px auto;padding:18px;border-radius:28px}
 .row{margin:14px 0;text-align:left;flex-wrap:wrap}
@@ -61,7 +61,7 @@ input{width:27px;height:27px;accent-color:#744ad9}
 .chips small{display:block;font-size:13px}
 [aria-pressed=true],.lit{background:#b6f3dd}
 p{font-size:16px;font-weight:400}
-.end img{width:min(50vw,33dvh)}
+.end .pony{width:min(50vw,33dvh)}
 @media(orientation:landscape) and (max-height:620px){
 .home,.play{display:grid;grid-template-columns:37% 1fr;grid-template-rows:50px 1fr auto;gap:10px}
 header,footer{grid-column:span 2}
@@ -75,3 +75,16 @@ strong{font-size:14dvh}
 }
 @media(min-width:700px){.grid,.grid.three{grid-template-columns:repeat(var(--n),minmax(0,1fr))}.grid.three .answer:last-child{grid-column:auto;width:100%}.answer strong{font-size:min(9vw,13dvh)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.pony{width:auto;vertical-align:middle}
+.book .pony{width:112px}
+.pony :is(.expression,.joy,.oops,.spark,.mouth,.doubt,.laugh),
+:is(.happy,.try,.end) .pony :is(.normal,.smile),
+.speaking .pony :is(.smile,.doubt,.laugh){display:none}
+:is(.happy,.try,.end) .pony .expression,
+.happy .pony .joy,.try .pony .oops,.end .pony .spark,
+body:not(.speaking) .try .pony .doubt,
+body:not(.speaking) :is(.happy,.end) .pony .laugh,
+.speaking .pony .mouth{display:inline}
+.speaking .mouth{transform-origin:110px 157px;animation:talk .44s infinite}
+@keyframes talk{0%,100%{transform:scale(1.2,.26)}30%{transform:scale(1.35,1)}55%{transform:scale(.8,.45)}80%{transform:scale(.9,.9)}}
+@media(prefers-reduced-motion:reduce){.speaking .mouth{animation:none}}
