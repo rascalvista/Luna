@@ -95,3 +95,119 @@ body:not(.speaking) :is(.happy,.end) .pony .laugh,
 .speaking .mouth{transform-origin:110px 157px;animation:talk .44s infinite}
 @keyframes talk{0%,100%{transform:scale(1.2,.26)}30%{transform:scale(1.35,1)}55%{transform:scale(.8,.45)}80%{transform:scale(.9,.9)}}
 @media(prefers-reduced-motion:reduce){.speaking .mouth{animation:none}}
+
+/* Hráči a nabídka */
+header{gap:6px}
+.who{max-width:38%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}
+.home header button,.play header button,.memory header button{padding:4px 10px}
+.home nav{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+.home nav button:nth-child(-n+2){grid-column:span 2}
+.home nav button:nth-child(n+3){justify-content:center;gap:8px;font-size:clamp(14px,4vw,20px)}
+.home nav button:nth-child(n+3):after{display:none}
+.home nav button:nth-child(3),.more nav button:nth-child(3){background:#ded3ff;--edge:#ae95eb}
+.home nav button:nth-child(n+3) b{font-size:1.15em;width:auto}
+.more .pony,.helper .pony{width:min(30vw,150px)}
+.helper,.closet{box-shadow:none;background:none}
+.more nav{margin:12px auto 16px}
+.more nav b{font-size:1.2em;white-space:nowrap}
+.more nav button{font-size:clamp(16px,4.6vw,22px)}
+.player{display:block;width:100%;margin:12px auto;overflow-wrap:anywhere}
+.tools,.looks,.earned{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.tools{font-size:16px;margin-bottom:16px}
+select{max-width:100%}
+table{width:100%;border-collapse:collapse;font:normal clamp(12px,3vw,16px) Andika,sans-serif}
+th,td{padding:7px 2px;border-bottom:1px solid #d5c9ef}
+th:first-child,td:first-child{text-align:left}
+.panel{overflow-wrap:anywhere}
+.gap{font-size:clamp(18px,4.7vw,32px);letter-spacing:.02em}
+.answer strong{white-space:nowrap;font-size:min(11vw,10dvh,84px)}
+.target strong{white-space:nowrap;font-size:min(13vw,10dvh,88px)}
+@media(min-width:700px){.answer strong{font-size:min(6vw,10dvh,60px)}}
+@media(orientation:landscape) and (max-height:620px){
+ .home nav button:nth-child(n+3){font-size:min(2.85vw,19px)}
+ .end{display:block}
+ .end .pony{width:26dvh}
+ .end h2{margin:0;font-size:20px}
+ .end .tools{margin:0}
+ .target strong{font-size:min(9vw,13dvh)}
+ .answer strong{font-size:min(5.5vw,10dvh,44px)}
+ .guide span{padding:4px 8px}
+}
+@media(max-width:359px){
+ .home nav button:nth-child(n+3){font-size:13px}
+ .home header button,.play header button,.memory header button{padding:4px 7px}
+ .who{font-size:14px}
+ .panel{padding:12px}
+ .guide span{padding:6px}
+ .score{padding:3px 8px}
+}
+/* Kouzelná knížka */
+.rain{position:relative;width:min(100%,300px);margin:0 auto}
+.rain svg{width:100%;fill:none;stroke-width:10}
+.rain div{position:absolute;inset:auto 0 0;font-size:16px}
+.closet,.dress .pony{margin-top:-15px;position:relative}
+.closet{margin-top:5px}
+.dress .pony{width:min(45vw,22dvh);margin-top:10px}
+.looks{gap:6px;align-items:stretch;margin:15px auto 22px}
+.looks button{flex:1;min-width:45px;padding:6px 1px;border-radius:14px;font-size:16px}
+.looks button[disabled]{color:#53436c;background:#f2eff9;font-size:12px}
+.looks span{display:block;width:34px;height:24px;border-radius:30px;margin:auto}
+.looks small{display:block;font-size:clamp(10px,2.7vw,14px)}
+.earned{margin:12px auto 22px}
+.earned b{background:#fff7c0;padding:2px 8px;border-radius:10px;color:#68429d}
+.earned b,.arrive{animation:land .65s backwards}
+.earned b:nth-child(even),.arrive:nth-child(even){animation-delay:.15s}
+@keyframes land{from{transform:translateY(-28px) rotate(14deg);opacity:0}70%{transform:translateY(4px)}}
+.end h2{margin:4px}
+.end .tools{gap:8px}
+.end button{padding:4px 9px}
+/* Výrazy */
+.normal{transform-origin:110px 112px;animation:blink 5.7s infinite}
+.ear{transform-origin:60px 75px;animation:twitch 8s infinite}
+.happy .head{transform-origin:110px 165px;animation:nod .38s ease-in-out 2}
+.guide:not(.happy):not(.try) .head{transform-origin:110px 118px;animation:think 7s ease-in-out infinite}
+.curious{opacity:0}
+.guide:not(.happy):not(.try) .curious{animation:brow 7s ease-in-out infinite}
+@keyframes brow{0%,55%,88%,100%{opacity:0}65%,77%{opacity:1;transform:translateY(-4px)}}
+@keyframes blink{0%,91%,95%,100%{transform:scaleY(1)}93%{transform:scaleY(.06)}}
+@keyframes twitch{0%,76%,84%,100%{transform:none}79%{transform:rotate(-12deg)}82%{transform:rotate(4deg)}}
+@keyframes nod{50%{transform:translateY(7px) scaleY(.88)}}
+@keyframes think{0%,55%,88%,100%{transform:none}65%,77%{transform:rotate(-8deg) translateY(-2px)}}
+/* Pexeso */
+.memory{display:flex;flex-direction:column;height:100dvh;gap:12px;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.deck{flex:1;min-height:0;display:grid;grid-template-columns:repeat(var(--pairs),minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:12px}
+.card{min-height:0;display:flex;flex-direction:column;justify-content:center;align-items:center;border:3px solid white;padding:6px;color:#713d83;font-size:min(8vw,9dvh);background:linear-gradient(145deg,#ffe6bc,#ffaabb)}
+.card{overflow:hidden}
+.card:not(.open)[data-type=letter]{background:linear-gradient(145deg,#c8f2ff,#b9a2ff);color:#4d398f}
+.card.open{background:white}
+.card:disabled{background:#d4fbe6;border-color:#65ceaa;opacity:1}
+.card img{min-height:0;width:95%;height:100%;object-fit:contain}
+.card small{font-size:min(2.8vw,3dvh,17px)}
+.card strong{font-size:min(5.4vw,10dvh,60px);white-space:nowrap}
+@media(orientation:portrait){
+ .deck{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--pairs),minmax(0,1fr));grid-auto-flow:column}
+ .card strong{font-size:min(10vw,8dvh)}
+ .card small{font-size:min(3.9vw,2.8dvh)}
+}
+@media(orientation:landscape) and (max-height:620px){
+ .memory{display:grid;grid-template-columns:28% 1fr;grid-template-rows:48px minmax(0,1fr) 48px}
+ .memory .guide{grid-row:2;grid-column:1;flex-direction:column;height:100%;min-height:0}
+ .memory .guide .pony{height:55%;max-width:85%}
+ .memory .buttons{grid-column:1;grid-row:3}
+ .deck{grid-column:2;grid-row:2/4}
+ .card strong{font-size:min(4vw,9dvh)}
+ .card small{font-size:min(1.65vw,3dvh)}
+ .memory .guide span{font-size:14px}
+}
+
+@media(orientation:landscape) and (max-height:620px){
+ .gap{font-size:min(3.2vw,6.8dvh)}
+ .answer strong{font-size:min(4.5vw,9dvh,41px)}
+}
+@media(min-width:700px) and (max-width:980px){
+ .answer strong,.card strong{font-size:min(4.75vw,9dvh)}
+}
+@media(orientation:portrait){
+ .card strong{font-size:min(10vw,8dvh)}
+}
+@media(max-width:365px){.end .tools{font-size:15px}}
