@@ -98,12 +98,14 @@ const pony=`<svg class="pony" role="img" aria-label="Luna" xmlns="http://www.w3.
 </defs>
 <g stroke="#573879" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
 <path fill="url(#mane)" d="M66 58Q18 79 25 120Q25 146 5 148Q9 181 49 181L36 191Q76 214 112 186Q166 213 193 181L177 180Q210 175 214 146Q196 148 195 104Q190 55 145 48Z"/>
+<g class="head">
 <use href="#ear"/><use href="#ear" transform="translate(220) scale(-1 1)"/>
 <path fill="white" d="M39 113Q37 43 112 44Q183 44 181 114Q188 175 110 175Q32 175 39 113Z"/>
 <path fill="url(#mane)" d="M38 104Q28 54 80 43Q117 25 150 51Q174 59 176 91Q149 92 131 69Q110 103 72 92L88 73Q62 94 38 104Z"/>
 <path fill="#ffe18b" d="M92 55L107 5Q110 0 113 5L129 55Q112 65 92 55Z"/>
 <path stroke="#e89751" stroke-width="3" d="M102 25l15-6M97 44l25-9"/>
 <path stroke="#fff" opacity=".65" fill="none" d="M48 80Q56 65 72 61M147 61l7 6"/>
+<g class="features">
 <g class="normal"><use href="#eye"/><use href="#eye" transform="translate(220) scale(-1 1)"/></g>
 <g class="expression" fill="none" stroke="#382452" stroke-width="7">
  <path class="joy" d="M56 119Q74 91 91 119M129 119Q146 91 164 119"/>
@@ -117,6 +119,7 @@ const pony=`<svg class="pony" role="img" aria-label="Luna" xmlns="http://www.w3.
 <path class="doubt" d="M98 157q10-10 24-3" fill="none"/>
 <g class="laugh"><path d="M89 149Q110 154 131 149C128 174 92 174 89 149Z" fill="#622851"/><path d="M99 162Q110 155 121 162Q110 170 99 162" fill="#ff8bab" stroke="none"/></g>
 <ellipse class="mouth" cx="110" cy="157" rx="9" ry="8" fill="#952c62"/>
+</g></g>
 <path fill="#865bea" d="M25 168Q70 159 110 186Q150 159 195 168L195 200Q148 190 110 207Q72 190 25 200Z"/>
 <path fill="#fff9d8" d="M31 158Q72 150 110 180Q148 150 189 158V191Q147 183 110 201Q73 183 31 191ZM110 180V201"/>
 <path fill="white" d="M41 175C39 145 76 147 74 178Q55 187 41 175ZM146 178C144 147 181 145 179 175Q165 187 146 178Z"/>
@@ -133,7 +136,7 @@ function home(){
  <nav><button onclick="start(0)"><b><img alt="" src="${words.A.auto}"></b>Najdi obrázek</button>
  <button onclick="start(1)"><b>Ab</b>Najdi písmenko</button>
  <button onclick="book()"><b style="color:#994881">${icon('book').replace('<svg','<svg style="width:1.35em;fill:#fff6ce"')}</b>Moje knížka</button></nav>
- <footer>Písmenka 2.1.0 · ©Cambor 2026 AI · Twemoji CC BY 4.0${saveError?' · Ukládání selhalo':''}${update?'<button onclick="upgrade()">Aktualizovat</button>':''}</footer>`)
+ <footer>Písmenka 2.1.1 · ©Cambor 2026 AI · Twemoji CC BY 4.0${saveError?' · Ukládání selhalo':''}${update?'<button onclick="upgrade()">Aktualizovat</button>':''}</footer>`)
 }
 function gate(){
  const a=5+Math.floor(Math.random()*5)
@@ -207,6 +210,7 @@ function play(){
   if(done||id!==r.id||b.disabled)return
   const i=r.items[j]
   if(i!==r.target){
+   if(helped){guide.classList.remove("try");void guide.offsetWidth}
    helped=true;b.disabled=true;guide.className='guide try';label.textContent='Zkus to znovu'
    speak((r.mode?NAME[i.l]:i.w)+'. Zkus to znovu. '+r.task,'again')
    return

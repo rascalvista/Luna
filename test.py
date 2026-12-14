@@ -51,6 +51,26 @@ with sync_playwright() as p:
  E('localStorage.setItem("pismenka-v2","old");s.on=["A","K"];start(0)')
  E('''()=>{for(let j=0;j<100;j++){let r=makeRound();if(r.items.length!==2||r.items.some(i=>!s.on.includes(i.l))||r.items.filter(i=>i.l===r.target.l).length!==1)throw Error()}}''')
  hit='''(ok)=>{let b=document.querySelectorAll('.answer')[round.items.findIndex(i=>(i===round.target)===ok)];b.click();b.click()}'''
+ E('s=fresh();s.sound=false;s.level=4;start(0)')
+ wrong="()=>document.querySelectorAll('.answer')[[...round.items].findIndex((i,j)=>i!==round.target&&!document.querySelectorAll('.answer')[j].disabled)].click()"
+ E(wrong)
+ assert E("""()=>{
+  const head=document.querySelector('.head'),anim=head.getAnimations()[0]
+  anim.pause()
+  const x=t=>{anim.currentTime=t;return new DOMMatrix(getComputedStyle(head).transform).e}
+  return x(131)>0 && x(336)<0 && !head.nextElementSibling.getAnimations().length
+ }""")
+ E(wrong)
+ assert E("document.querySelector('.head').getAnimations()[0].playState==='running'")
+ E(hit,True)
+ assert E("!document.querySelector('.happy .head').getAnimations().length")
+ t.emulate_media(reduced_motion="reduce")
+ E('start(1)')
+ E(wrong)
+ assert E("!document.querySelector('.try .head').getAnimations().length")
+ t.emulate_media(reduced_motion="no-preference")
+ E('s=fresh();s.on=["A","K"];start(0)')
+ print('shake OK')
  E(hit,False);E(hit,True)
  assert E('s.count===1&&stat(round.target.l).help===1')
  t.click('.next');E(hit,True)
@@ -66,7 +86,7 @@ with sync_playwright() as p:
  c.set_offline(False)
  sw=open('sw.js').read()
  try:
-  open('sw.js','w').write(sw.replace('2.1.0','test'))
+  open('sw.js','w').write(sw.replace('2.1.1','test'))
   E('home();navigator.serviceWorker.ready.then(r=>r.update()).then(()=>true)')
   t.wait_for_function('!!update')
   with t.expect_navigation():E('upgrade()')

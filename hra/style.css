@@ -51,7 +51,14 @@ strong{font-size:min(16vw,11dvh,100px);color:#6541bc}
 .buttons{height:54px}
 .primary{background:#7050cd;color:white;--edge:#49369d}
 .happy .pony,.end .pony{animation:hop .5s ease 2}
-.try .pony{rotate:-13deg}
+.try .head,.try .features{transform-origin:110px 110px;animation:shake 820ms ease-in-out}
+.try .head{--shift:5px;--turn:3deg}
+.try .features{--shift:12px;--turn:0deg}
+@keyframes shake{
+ 0%,100%{transform:none}
+ 16%,66%{transform:translateX(var(--shift)) rotate(var(--turn)) scaleX(.95)}
+ 41%,86%{transform:translateX(calc(-1 * var(--shift))) rotate(calc(-1 * var(--turn))) scaleX(.95)}
+}
 @keyframes hop{50%{transform:translateY(-10%) rotate(9deg)}}
 .panel{max-width:650px;background:#ffffffdb;margin:22px auto;padding:18px;border-radius:28px}
 .row{margin:14px 0;text-align:left;flex-wrap:wrap}
